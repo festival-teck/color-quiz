@@ -755,6 +755,14 @@
   }
   .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
 
+  .more-games { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .more-games[hidden] { display: none; }
+  .more-games-title { font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin: 0; text-align: center; }
+  .more-game { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; color: var(--ink); text-decoration: none; }
+  .more-game:active { transform: scale(0.98); }
+  .mg-name { display: block; font-weight: 700; font-size: 0.95rem; }
+  .mg-desc { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+
   .btn-share {
     display: flex;
     align-items: center;
@@ -861,6 +869,7 @@
       <h3>あわせて読みたい</h3>
       <ul>
         <li><a href="wairo.html">和色（日本の伝統色）図鑑</a> ― 上級に出る27色を、読み方と由来つきで紹介</li>
+        <li><a href="color/index.html">和色辞典</a> ― 浅葱色・瑠璃色など18色を、1色ずつ詳しく解説</li>
         <li><a href="hex-color-code.html">カラーコード（HEX）の読み方</a> ― 激ムズレベルの攻略に</li>
         <li><a href="confusing-colors.html">間違えやすい色名の違い</a> ― 紅と朱、紺と藍、カーキの本当の色</li>
       </ul>
@@ -877,11 +886,14 @@
         <li><b>Spot the difference (5)</b>: find the exact match among four nearly identical colors.</li>
       </ul>
       <p>After each correct answer you'll see where the color name comes from and how it's used. Your best score for each level is saved in your browser.</p>
+      <p>Want to learn the Japanese colors in the Advanced level? See the <a href="en/color/index.html">Japanese Color Dictionary</a>.</p>
     </section>
     <div class="site-footer">
       <a id="footer-usage" href="usage.html">使い方</a>
       <span class="footer-sep" aria-hidden="true">・</span>
       <a id="footer-guide" href="guide.html">色の解説記事</a>
+      <span class="footer-sep" aria-hidden="true">・</span>
+      <a id="footer-dict" href="color/index.html">和色辞典</a>
       <span class="footer-sep" aria-hidden="true">・</span>
       <a id="footer-faq" href="faq.html">よくある質問</a>
       <span class="footer-sep" aria-hidden="true">・</span>
@@ -939,6 +951,16 @@
       </button>
       <button class="btn-secondary" id="back-btn" type="button">レベルを選びなおす</button>
     </div>
+    <nav class="more-games" data-intro-lang="ja" aria-label="ほかの遊び">
+      <p class="more-games-title">ほかの遊び</p>
+      <a class="more-game" href="memory.html"><span class="mg-name">色の記憶テスト</span><span class="mg-desc">5秒見た色を記憶で再現</span></a>
+      <a class="more-game" href="diff.html"><span class="mg-name">色違い探し</span><span class="mg-desc">15枚から1枚だけ違う色を探す</span></a>
+    </nav>
+    <nav class="more-games" data-intro-lang="en" aria-label="More games" hidden>
+      <p class="more-games-title">More games (Japanese)</p>
+      <a class="more-game" href="memory.html"><span class="mg-name">Color Memory Test</span><span class="mg-desc">See a color for 5 seconds, then recreate it</span></a>
+      <a class="more-game" href="diff.html"><span class="mg-name">Odd Color Out</span><span class="mg-desc">Find the one tile that's a different shade</span></a>
+    </nav>
   </div>
 </div>
 
@@ -1071,6 +1093,7 @@
       subtitle: "正方形の色を当てるだけのシンプルなゲーム",
       footerUsage: "使い方",
       footerGuide: "色の解説記事",
+      footerDict: "和色辞典",
       footerFaq: "よくある質問",
       footerPrivacy: "プライバシーポリシー",
       footerAbout: "運営者情報",
@@ -1140,6 +1163,7 @@
       subtitle: "A simple game — just guess the color of the square",
       footerUsage: "How to Play",
       footerGuide: "Color Guides (JA)",
+      footerDict: "Japanese Color Dictionary",
       footerFaq: "FAQ",
       footerPrivacy: "Privacy Policy",
       footerAbout: "About",
@@ -1247,6 +1271,7 @@
     gameSub: document.getElementById("game-sub"),
     footerUsage: document.getElementById("footer-usage"),
     footerGuide: document.getElementById("footer-guide"),
+    footerDict: document.getElementById("footer-dict"),
     footerFaq: document.getElementById("footer-faq"),
     footerPrivacy: document.getElementById("footer-privacy"),
     footerAbout: document.getElementById("footer-about"),
@@ -1570,6 +1595,8 @@
     els.shareBtnLabel.textContent = s.share;
     els.footerUsage.textContent = s.footerUsage;
     els.footerGuide.textContent = s.footerGuide;
+    els.footerDict.textContent = s.footerDict;
+    els.footerDict.setAttribute("href", state.lang === "en" ? "en/color/index.html" : "color/index.html");
     els.footerFaq.textContent = s.footerFaq;
     els.footerPrivacy.textContent = s.footerPrivacy;
     els.footerAbout.textContent = s.footerAbout;
