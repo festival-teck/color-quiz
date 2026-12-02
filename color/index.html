@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>和色辞典（日本の伝統色一覧）| これは何色？</title>
+<meta name="description" content="日本の伝統色（和色）の色見本とカラーコード、読み、解説を一覧で確認できる和色辞典。">
+<link rel="canonical" href="https://colorquiz.labfond.com/color/">
+<link rel="alternate" hreflang="ja" href="https://colorquiz.labfond.com/color/">
+<link rel="alternate" hreflang="en" href="https://colorquiz.labfond.com/en/color/">
+<link rel="alternate" hreflang="x-default" href="https://colorquiz.labfond.com/color/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7LV1VCP5BG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7LV1VCP5BG');</script>
+<script>(function(){try{var t=localStorage.getItem("colorquiz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#201f1d;--ink-soft:#514f49;--paper:#faf9f6;--panel:#fff;--line:#e4e1d9;--accent:#2b3a67;--accent-ink:#fff;box-sizing:border-box}
+  :root:not([data-theme="light"]){@media (prefers-color-scheme:dark){--ink:#f1efe9;--ink-soft:#b9b6ad;--paper:#17171a;--panel:#201f23;--line:#34333a;--accent:#7c8fd6;--accent-ink:#14141c}}
+  :root[data-theme="dark"]{--ink:#f1efe9;--ink-soft:#b9b6ad;--paper:#17171a;--panel:#201f23;--line:#34333a;--accent:#7c8fd6;--accent-ink:#14141c}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.8;padding:32px 20px 64px}
+  .wrap{max-width:640px;margin:0 auto}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
+  .crumbs{font-size:.82rem;color:var(--ink-soft)}.crumbs a{color:var(--ink-soft)}
+  .tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-link{font-size:.78rem;font-weight:700;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-soft);text-decoration:none}
+  .icon-toggle{background:var(--panel);border:1.5px solid var(--line);color:var(--ink-soft);font-size:.95rem;line-height:1;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  h1{font-size:1.45rem;font-weight:900;margin:0 0 6px;line-height:1.4}
+  .lead{color:var(--ink-soft);font-size:.92rem;margin:0 0 20px}
+  h2{font-size:1.08rem;font-weight:700;margin:0 0 10px}
+  p{margin:0 0 14px;font-size:.95rem}a{color:var(--accent)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+  .swatch{height:180px;border-radius:14px;border:1px solid rgba(0,0,0,.08);margin-bottom:14px}
+  .hex-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hex{font-size:1.5rem;font-weight:900;letter-spacing:.04em}
+  .copy-btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+  dl.spec{margin:18px 0 0;display:grid;grid-template-columns:7em 1fr;row-gap:8px;font-size:.95rem}dl.spec dt{color:var(--ink-soft)}dl.spec dd{margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
+  .chip i{width:22px;height:22px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+  .chip a{text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+  .cta{text-align:center}.cta p{margin-bottom:12px}
+  .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
+  .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+  .grid a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .grid .sw{height:72px}.grid .nm{padding:8px 12px 10px;font-weight:700;font-size:.95rem;line-height:1.4}.grid .nm small{display:block;font-weight:400;color:var(--ink-soft);font-size:.78rem}
+  .site-footer{margin-top:28px;text-align:center;font-size:.78rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
+  .site-footer a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}.footer-sep{margin:0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <nav class="crumbs" aria-label="パンくず"><a href="../index.html">トップ</a> ＞ 和色辞典</nav>
+  <div class="tools"><a class="lang-link" href="../en/color/index.html" hreflang="en">English</a><button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle dark/light mode">🌙</button></div>
+</div>
+<h1>和色辞典</h1>
+<p class="lead">日本の伝統色の色見本・カラーコード・解説を集めた辞典です。</p>
+<ul class="grid">
+  <li><a href="beni.html"><div class="sw" style="background:#D0104C"></div><div class="nm">紅<small>べに</small></div></a></li>
+  <li><a href="shu-iro.html"><div class="sw" style="background:#EB6238"></div><div class="nm">朱色<small>しゅいろ</small></div></a></li>
+  <li><a href="hi-iro.html"><div class="sw" style="background:#D9333F"></div><div class="nm">緋色<small>ひいろ</small></div></a></li>
+  <li><a href="akane-iro.html"><div class="sw" style="background:#B7282E"></div><div class="nm">茜色<small>あかねいろ</small></div></a></li>
+  <li><a href="ni-iro.html"><div class="sw" style="background:#E2540A"></div><div class="nm">丹色<small>にいろ</small></div></a></li>
+  <li><a href="asagi-iro.html"><div class="sw" style="background:#00A3AF"></div><div class="nm">浅葱色<small>あさぎいろ</small></div></a></li>
+  <li><a href="ruri-iro.html"><div class="sw" style="background:#1E50A2"></div><div class="nm">瑠璃色<small>るりいろ</small></div></a></li>
+  <li><a href="gunjo-iro.html"><div class="sw" style="background:#4C6CB3"></div><div class="nm">群青色<small>ぐんじょういろ</small></div></a></li>
+  <li><a href="ai-iro.html"><div class="sw" style="background:#22577E"></div><div class="nm">藍色<small>あいいろ</small></div></a></li>
+  <li><a href="moegi-iro.html"><div class="sw" style="background:#AACF53"></div><div class="nm">萌黄色<small>もえぎいろ</small></div></a></li>
+  <li><a href="yamabuki-iro.html"><div class="sw" style="background:#F8B500"></div><div class="nm">山吹色<small>やまぶきいろ</small></div></a></li>
+  <li><a href="bengara.html"><div class="sw" style="background:#A13D2C"></div><div class="nm">弁柄色<small>べんがらいろ</small></div></a></li>
+  <li><a href="wakakusa-iro.html"><div class="sw" style="background:#A8CB3B"></div><div class="nm">若草色<small>わかくさいろ</small></div></a></li>
+  <li><a href="sakura-iro.html"><div class="sw" style="background:#FEEEED"></div><div class="nm">桜色<small>さくらいろ</small></div></a></li>
+  <li><a href="toki-iro.html"><div class="sw" style="background:#F1B2A4"></div><div class="nm">鴇色<small>ときいろ</small></div></a></li>
+  <li><a href="hisoku.html"><div class="sw" style="background:#A8D8D8"></div><div class="nm">秘色<small>ひそく</small></div></a></li>
+  <li><a href="edo-murasaki.html"><div class="sw" style="background:#6A3D9A"></div><div class="nm">江戸紫<small>えどむらさき</small></div></a></li>
+  <li><a href="hiwa-iro.html"><div class="sw" style="background:#D7CF3A"></div><div class="nm">鶸色<small>ひわいろ</small></div></a></li>
+</ul>
+<div class="site-footer"><a href="../usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span><a href="../faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span><a href="../about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span><a href="../privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span><a href="../contact.html">お問い合わせ</a></div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("theme-toggle");
+  function eff(){var s=null;try{s=localStorage.getItem("colorquiz-theme");}catch(e){}if(s==="light"||s==="dark")return s;return(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
+  function icon(t){btn.textContent=t==="dark"?"☀️":"🌙";}
+  var cur=eff();document.documentElement.setAttribute("data-theme",cur);icon(cur);
+  btn.addEventListener("click",function(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("colorquiz-theme",n);}catch(e){}icon(n);});
+  var cb=document.getElementById("copy-btn");
+  if(cb){cb.addEventListener("click",function(){var v=document.getElementById("hex-text").textContent;try{navigator.clipboard.writeText(v).then(function(){cb.textContent="コピーしました";setTimeout(function(){cb.textContent="コピー";},1500);},function(){});}catch(e){}});}
+})();
+</script>
+</body>
+</html>

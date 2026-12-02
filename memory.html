@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>色の記憶テスト｜毎日1回・あなたの色感を5色で採点 | これは何色？</title>
+<meta name="description" content="5秒だけ見せる色を、記憶だけで再現して採点。毎日1回のお題に挑戦して、結果をシェアしよう。無料・登録不要・スマホ対応の色の記憶力テストです。">
+<link rel="canonical" href="https://colorquiz.labfond.com/memory.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="色の記憶テスト｜あなたの色感は何点？">
+<meta property="og:description" content="5秒見た色を記憶だけで再現。毎日1回、5色で色感を採点します。">
+<meta property="og:url" content="https://colorquiz.labfond.com/memory.html">
+<meta name="twitter:card" content="summary">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7LV1VCP5BG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7LV1VCP5BG');
+</script>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("colorquiz-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { /* ignore */ }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #201f1d; --ink-soft: #514f49; --paper: #faf9f6; --panel: #ffffff; --line: #e4e1d9;
+    --accent: #2b3a67; --accent-ink: #ffffff; --good: #2e7d32; --bad: #b3261e;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --ink: #f1efe9; --ink-soft: #b9b6ad; --paper: #17171a; --panel: #201f23; --line: #34333a;
+      --accent: #7c8fd6; --accent-ink: #14141c; --good: #7fd08a; --bad: #ff8a80;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f1efe9; --ink-soft: #b9b6ad; --paper: #17171a; --panel: #201f23; --line: #34333a;
+    --accent: #7c8fd6; --accent-ink: #14141c; --good: #7fd08a; --bad: #ff8a80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-top: min(env(safe-area-inset-top, 0px), 48px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 14px 18px 40px; min-height: 100svh; display: flex; flex-direction: column; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .back { color: var(--ink-soft); font-size: .85rem; text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .icon-toggle {
+    background: var(--panel); border: 1.5px solid var(--line); color: var(--ink-soft);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: .95rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+  }
+  h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); margin: 10px 0 4px; font-weight: 900; text-align: center; line-height: 1.25; }
+  .sub { text-align: center; color: var(--ink-soft); margin: 0 0 18px; font-size: .95rem; line-height: 1.6; }
+  .view { display: none; flex-direction: column; align-items: center; flex: 1; }
+  .view.active { display: flex; }
+  .card { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 1rem; margin: 0 0 8px; }
+  .card ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .btn {
+    width: 100%; border: 0; border-radius: 999px; padding: 15px 20px; font-size: 1.05rem; font-weight: 700;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn + .btn { margin-top: 10px; }
+  .streak { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 0 0 12px; min-height: 1.4em; }
+  .roundtag { color: var(--ink-soft); font-size: .9rem; margin: 6px 0 12px; font-weight: 700; }
+  .swatch { width: min(78vw, 300px); aspect-ratio: 1; border-radius: 22px; border: 1px solid var(--line); }
+  .timer { width: min(78vw, 300px); height: 8px; border-radius: 99px; background: var(--line); margin-top: 16px; overflow: hidden; }
+  .timer > i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
+  .hint { color: var(--ink-soft); font-size: .9rem; margin-top: 12px; text-align: center; }
+
+  /* picker */
+  .preview { width: 100%; height: 64px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 12px; }
+  .sv {
+    position: relative; width: 100%; aspect-ratio: 1 / .78; border-radius: 16px; border: 1px solid var(--line);
+    touch-action: none; cursor: crosshair; outline-offset: 3px;
+  }
+  .knob {
+    position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff;
+    box-shadow: 0 0 0 1.5px rgba(0,0,0,.55); transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .hue {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 30px; border-radius: 99px; margin: 14px 0 16px;
+    border: 1px solid var(--line); outline-offset: 3px;
+    background: linear-gradient(to right, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00);
+  }
+  .hue::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55); }
+  .hue::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55); }
+
+  /* result */
+  .pair { display: flex; gap: 12px; width: 100%; }
+  .pair > div { flex: 1; text-align: center; font-size: .82rem; color: var(--ink-soft); }
+  .pair .swatch { width: 100%; border-radius: 16px; margin-bottom: 6px; aspect-ratio: 1 / .8; }
+  .score { font-size: 3rem; font-weight: 900; margin: 14px 0 0; line-height: 1; }
+  .score small { font-size: 1rem; color: var(--ink-soft); font-weight: 700; }
+  .verdict { margin: 6px 0 4px; font-weight: 700; }
+  .near { color: var(--ink-soft); font-size: .85rem; margin: 6px 0 16px; text-align: center; }
+  .near a { color: var(--ink); }
+  .emoji { font-size: 2rem; letter-spacing: .08em; margin: 6px 0; text-align: center; }
+  .rank { font-size: 1.5rem; font-weight: 900; text-align: center; margin: 2px 0 14px; }
+  .rows { width: 100%; margin: 0 0 16px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .row .chip { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+  .row .chip + .chip { margin-left: -4px; }
+  .row .pt { margin-left: auto; font-weight: 700; }
+  .toast { color: var(--good); font-size: .85rem; min-height: 1.3em; text-align: center; margin-top: 8px; }
+
+  .site-footer { width: 100%; margin-top: 26px; text-align: center; font-size: .78rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+  .site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-sep { margin: 0 6px; }
+  .spacer { flex: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← 色当てクイズ</a>
+    <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle dark/light mode">🌙</button>
+  </div>
+
+  <!-- title -->
+  <section class="view active" id="v-title">
+    <h1>色の記憶テスト</h1>
+    <p class="sub">5秒だけ見せる色を、<br>記憶だけで再現して採点。</p>
+    <p class="streak" id="streak"></p>
+    <div class="card">
+      <h2>ルール</h2>
+      <ul>
+        <li>お題の色を5秒だけ見ます（全5色）</li>
+        <li>隠れたあと、記憶をたよりに色を作ります</li>
+        <li>実際の色との差で、1色100点・合計500点で採点</li>
+        <li>「今日のお題」は全員同じ5色。1日1回挑戦できます</li>
+      </ul>
+    </div>
+    <button class="btn" id="btn-daily" type="button">今日のお題に挑戦</button>
+    <button class="btn ghost" id="btn-practice" type="button">練習する（ランダム）</button>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- memorize -->
+  <section class="view" id="v-memo">
+    <div class="roundtag" id="memo-tag"></div>
+    <div class="swatch" id="memo-swatch"></div>
+    <div class="timer"><i id="memo-bar"></i></div>
+    <div class="hint">この色を覚えて！</div>
+  </section>
+
+  <!-- answer -->
+  <section class="view" id="v-answer">
+    <div class="roundtag" id="ans-tag"></div>
+    <div class="preview" id="ans-preview"></div>
+    <div class="sv" id="sv" tabindex="0" role="slider" aria-label="あざやかさと明るさ（矢印キーで調整）">
+      <div class="knob" id="knob"></div>
+    </div>
+    <input class="hue" id="hue" type="range" min="0" max="360" step="1" value="0" aria-label="色相">
+    <button class="btn" id="btn-submit" type="button">この色で決定</button>
+    <div class="hint">上の四角：右ほど鮮やか／上ほど明るい　下のバー：色合い</div>
+  </section>
+
+  <!-- round result -->
+  <section class="view" id="v-round">
+    <div class="roundtag" id="rr-tag"></div>
+    <div class="pair">
+      <div><div class="swatch" id="rr-target"></div>お題</div>
+      <div><div class="swatch" id="rr-answer"></div>あなた</div>
+    </div>
+    <div class="score" id="rr-score"></div>
+    <div class="verdict" id="rr-verdict"></div>
+    <div class="near" id="rr-near"></div>
+    <button class="btn" id="btn-next" type="button">次へ</button>
+  </section>
+
+  <!-- final -->
+  <section class="view" id="v-final">
+    <h1 id="fin-title">結果</h1>
+    <div class="emoji" id="fin-emoji"></div>
+    <div class="score" id="fin-score"></div>
+    <div class="rank" id="fin-rank"></div>
+    <div class="rows" id="fin-rows"></div>
+    <button class="btn" id="btn-x" type="button">Xでシェアする</button>
+    <button class="btn ghost" id="btn-copy" type="button">結果をコピー</button>
+    <div class="toast" id="toast"></div>
+    <button class="btn ghost" id="btn-more" type="button">もう一度練習する</button>
+    <button class="btn ghost" id="btn-home" type="button">トップへ</button>
+    <p class="near" style="margin-top:14px">次は <a href="diff.html">色違い探し</a> に挑戦！</p>
+    <p class="near" style="margin-top:14px">お題の色に近い和色は <a href="color/index.html">和色辞典</a> で調べられます。</p>
+  </section>
+
+  <div class="site-footer">
+    <a href="usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="contact.html">お問い合わせ</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SITE_URL = "https://colorquiz.labfond.com/memory.html";
+  var ROUNDS = 5, MEMO_MS = 5000;
+  var EPOCH = "2026-12-03"; // 第1回
+
+  // 和色辞典の色（近い和色の表示用）
+  var WA = [
+    ["紅","beni","#D0104C"],["朱色","shu-iro","#EB6238"],["緋色","hi-iro","#D9333F"],["茜色","akane-iro","#B7282E"],
+    ["丹色","ni-iro","#E2540A"],["浅葱色","asagi-iro","#00A3AF"],["瑠璃色","ruri-iro","#1E50A2"],["群青色","gunjo-iro","#4C6CB3"],
+    ["藍色","ai-iro","#22577E"],["萌黄色","moegi-iro","#AACF53"],["山吹色","yamabuki-iro","#F8B500"],["弁柄色","bengara","#A13D2C"],
+    ["若草色","wakakusa-iro","#A8CB3B"],["桜色","sakura-iro","#FEEEED"],["鴇色","toki-iro","#F1B2A4"],["秘色","hisoku","#A8D8D8"],
+    ["江戸紫","edo-murasaki","#6A3D9A"],["鶸色","hiwa-iro","#D7CF3A"]
+  ];
+
+  // ---------- color math ----------
+  function hsv2rgb(h, s, v) {
+    h = ((h % 360) + 360) % 360; var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r, g, b;
+    if (h < 60) { r = c; g = x; b = 0; } else if (h < 120) { r = x; g = c; b = 0; } else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; } else if (h < 300) { r = x; g = 0; b = c; } else { r = c; g = 0; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function css(rgb) { return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")"; }
+  function hex2rgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+  function rgb2lab(rgb) {
+    var a = rgb.map(function (u) { u /= 255; return u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4); });
+    var X = (a[0] * 0.4124564 + a[1] * 0.3575761 + a[2] * 0.1804375) / 0.95047;
+    var Y = (a[0] * 0.2126729 + a[1] * 0.7151522 + a[2] * 0.0721750);
+    var Z = (a[0] * 0.0193339 + a[1] * 0.1191920 + a[2] * 0.9503041) / 1.08883;
+    function f(t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+    var fx = f(X), fy = f(Y), fz = f(Z);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  }
+  function dE(r1, r2) {
+    var a = rgb2lab(r1), b = rgb2lab(r2);
+    return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2));
+  }
+  function scoreOf(d) { return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-d / 45)))); }
+
+  // ---------- seeded random ----------
+  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function makeTargets(rand) {
+    var base = rand() * 360, out = [];
+    for (var i = 0; i < ROUNDS; i++) {
+      var h = base + i * (360 / ROUNDS) + (rand() - 0.5) * 36;
+      var s = 0.35 + rand() * 0.6, v = 0.4 + rand() * 0.55;
+      out.push(hsv2rgb(h, s, v));
+    }
+    // シャッフル（順番も固定の乱数で）
+    for (var j = out.length - 1; j > 0; j--) { var k = Math.floor(rand() * (j + 1)); var t = out[j]; out[j] = out[k]; out[k] = t; }
+    return out;
+  }
+
+  // ---------- date / storage ----------
+  function jstDate(offsetDays) { var d = new Date(Date.now() + 9 * 3600e3 + (offsetDays || 0) * 86400e3); return d.toISOString().slice(0, 10); }
+  function dayNo(ds) { return Math.max(1, Math.round((Date.parse(ds) - Date.parse(EPOCH)) / 86400e3) + 1); }
+  function load(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  // ---------- state ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = "daily", today = jstDate(0);
+  var targets = [], answers = [], scores = [], idx = 0;
+  var H = 0, S = 0.5, V = 0.6, timerId = null, memoStart = 0, rafId = 0;
+
+  function show(id) { Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) { v.classList.toggle("active", v.id === id); }); window.scrollTo(0, 0); }
+  function ev(name, p) { try { if (window.gtag) gtag("event", name, p || {}); } catch (e) { /* ignore */ } }
+
+  function refreshTitle() {
+    var st = load("cq-mem-streak"), d = load("cq-mem-daily"), el = $("streak");
+    var txt = "";
+    if (st && st.count > 0 && (st.last === today || st.last === jstDate(-1))) txt = "🔥 " + st.count + "日連続";
+    el.textContent = txt;
+    $("btn-daily").textContent = (d && d.date === today) ? "今日の結果を見る" : "今日のお題に挑戦（第" + dayNo(today) + "回）";
+  }
+
+  function startRun(m) {
+    mode = m; idx = 0; answers = []; scores = [];
+    if (m === "daily") targets = makeTargets(mulberry32(hashStr("cq-mem-" + today)));
+    else targets = makeTargets(mulberry32((Math.random() * 4294967296) >>> 0));
+    ev("memory_start", { mode: m });
+    beginRound();
+  }
+
+  function beginRound() {
+    var tag = (mode === "daily" ? "第" + dayNo(today) + "回　" : "練習　") + (idx + 1) + " / " + ROUNDS;
+    $("memo-tag").textContent = tag; $("ans-tag").textContent = tag; $("rr-tag").textContent = tag;
+    $("memo-swatch").style.background = css(targets[idx]);
+    show("v-memo");
+    var bar = $("memo-bar"); memoStart = performance.now();
+    cancelAnimationFrame(rafId);
+    (function tick(now) {
+      var p = Math.min(1, (now - memoStart) / MEMO_MS);
+      bar.style.transform = "scaleX(" + (1 - p) + ")";
+      if (p < 1) rafId = requestAnimationFrame(tick); else beginAnswer();
+    })(performance.now());
+  }
+
+  function beginAnswer() {
+    H = 0; S = 0.5; V = 0.6; $("hue").value = 0;
+    show("v-answer"); paint();
+  }
+
+  // ---------- picker ----------
+  function paint() {
+    var sv = $("sv");
+    sv.style.background = "linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff," + css(hsv2rgb(H, 1, 1)) + ")";
+    $("knob").style.left = (S * 100) + "%"; $("knob").style.top = ((1 - V) * 100) + "%";
+    $("ans-preview").style.background = css(hsv2rgb(H, S, V));
+  }
+  function pick(e) {
+    var r = $("sv").getBoundingClientRect();
+    S = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    V = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
+    paint();
+  }
+  var dragging = false;
+  $("sv").addEventListener("pointerdown", function (e) { dragging = true; try { this.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } pick(e); e.preventDefault(); });
+  $("sv").addEventListener("pointermove", function (e) { if (dragging) pick(e); });
+  $("sv").addEventListener("pointerup", function () { dragging = false; });
+  $("sv").addEventListener("pointercancel", function () { dragging = false; });
+  $("sv").addEventListener("keydown", function (e) {
+    var st = e.shiftKey ? 0.1 : 0.02, used = true;
+    if (e.key === "ArrowLeft") S = Math.max(0, S - st); else if (e.key === "ArrowRight") S = Math.min(1, S + st);
+    else if (e.key === "ArrowUp") V = Math.min(1, V + st); else if (e.key === "ArrowDown") V = Math.max(0, V - st); else used = false;
+    if (used) { e.preventDefault(); paint(); }
+  });
+  $("hue").addEventListener("input", function () { H = +this.value; paint(); });
+
+  $("btn-submit").addEventListener("click", function () {
+    var ans = hsv2rgb(H, S, V), t = targets[idx], d = dE(ans, t), sc = scoreOf(d);
+    answers.push(ans); scores.push(sc);
+    $("rr-target").style.background = css(t); $("rr-answer").style.background = css(ans);
+    $("rr-score").innerHTML = sc + "<small> / 100</small>";
+    $("rr-verdict").textContent = sc >= 90 ? "ほぼ完璧！" : sc >= 75 ? "かなり近い！" : sc >= 55 ? "おしい！" : sc >= 35 ? "ちょっとズレた…" : "記憶があいまいかも";
+    var best = null, bd = 1e9; WA.forEach(function (w) { var dd = dE(hex2rgb(w[2]), t); if (dd < bd) { bd = dd; best = w; } });
+    $("rr-near").innerHTML = best ? "お題にいちばん近い和色：<a href=\"color/" + best[1] + ".html\" target=\"_blank\" rel=\"noopener\">" + best[0] + "</a>" : "";
+    $("btn-next").textContent = idx + 1 < ROUNDS ? "次の色へ" : "結果を見る";
+    show("v-round");
+  });
+
+  $("btn-next").addEventListener("click", function () {
+    if (idx + 1 < ROUNDS) { idx++; beginRound(); return; }
+    finish();
+  });
+
+  // ---------- final ----------
+  function rankOf(t) {
+    return t >= 440 ? "色彩の神" : t >= 370 ? "色彩マスター" : t >= 300 ? "色感バツグン" : t >= 220 ? "いい線いってる" : t >= 140 ? "修行中" : "色の迷子";
+  }
+  function emojiOf(s) { return s >= 80 ? "🟩" : s >= 60 ? "🟨" : s >= 40 ? "🟧" : "🟥"; }
+  function shareText() {
+    var total = scores.reduce(function (a, b) { return a + b; }, 0);
+    var head = mode === "daily" ? "これは何色？「色の記憶テスト」第" + dayNo(today) + "回" : "これは何色？「色の記憶テスト」";
+    return head + "\n" + scores.map(emojiOf).join("") + "\n" + total + "/500　" + rankOf(total) + "\n#これは何色 #色の記憶テスト\n" + SITE_URL;
+  }
+  function renderFinal() {
+    var total = scores.reduce(function (a, b) { return a + b; }, 0);
+    $("fin-title").textContent = mode === "daily" ? "第" + dayNo(today) + "回の結果" : "練習の結果";
+    $("fin-emoji").textContent = scores.map(emojiOf).join("");
+    $("fin-score").innerHTML = total + "<small> / 500</small>";
+    $("fin-rank").textContent = rankOf(total);
+    $("fin-rows").innerHTML = scores.map(function (s, i) {
+      return "<div class=\"row\"><span class=\"chip\" style=\"background:" + css(targets[i]) + "\"></span><span class=\"chip\" style=\"background:" + css(answers[i]) + "\"></span><span>" + (i + 1) + "色目</span><span class=\"pt\">" + s + "点</span></div>";
+    }).join("");
+    $("btn-more").textContent = "もう一度練習する";
+    $("toast").textContent = "";
+    show("v-final");
+  }
+  function finish() {
+    var total = scores.reduce(function (a, b) { return a + b; }, 0);
+    if (mode === "daily") {
+      save("cq-mem-daily", { date: today, scores: scores, answers: answers, total: total });
+      var st = load("cq-mem-streak") || { last: "", count: 0 };
+      if (st.last !== today) { st = { last: today, count: st.last === jstDate(-1) ? st.count + 1 : 1 }; save("cq-mem-streak", st); }
+    }
+    ev("memory_finish", { mode: mode, total: total });
+    renderFinal();
+  }
+
+  $("btn-daily").addEventListener("click", function () {
+    var d = load("cq-mem-daily");
+    if (d && d.date === today && d.scores && d.scores.length === ROUNDS) {
+      mode = "daily"; targets = makeTargets(mulberry32(hashStr("cq-mem-" + today)));
+      scores = d.scores; answers = d.answers || targets.map(function () { return [128, 128, 128]; });
+      renderFinal();
+    } else startRun("daily");
+  });
+  $("btn-practice").addEventListener("click", function () { startRun("practice"); });
+  $("btn-more").addEventListener("click", function () { startRun("practice"); });
+  $("btn-home").addEventListener("click", function () { refreshTitle(); show("v-title"); });
+
+  $("btn-x").addEventListener("click", function () {
+    ev("memory_share", { via: "x" });
+    window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+  $("btn-copy").addEventListener("click", function () {
+    var t = shareText();
+    function ok() { $("toast").textContent = "コピーしました"; }
+    try { navigator.clipboard.writeText(t).then(ok, function () { $("toast").textContent = "コピーできませんでした"; }); }
+    catch (e) { $("toast").textContent = "コピーできませんでした"; }
+    ev("memory_share", { via: "copy" });
+  });
+
+  // ---------- theme ----------
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    $("theme-toggle").textContent = t === "dark" ? "☀️" : "🌙";
+  }
+  (function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    if (!cur) cur = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    $("theme-toggle").textContent = cur === "dark" ? "☀️" : "🌙";
+  })();
+  $("theme-toggle").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") ||
+      ((window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+    var nx = cur === "dark" ? "light" : "dark"; applyTheme(nx);
+    try { localStorage.setItem("colorquiz-theme", nx); } catch (e) { /* ignore */ }
+  });
+
+  refreshTitle();
+})();
+</script>
+</body>
+</html>

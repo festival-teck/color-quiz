@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>色違い探し｜15枚から1枚だけ違う色を探せ・5回ミスで終了 | これは何色？</title>
+<meta name="description" content="15枚のタイルから、1枚だけ違う色を探すゲーム。制限時間60秒・ミスは5回まで。ステージが進むほど色の差が小さくなります。あなたは何ステージまで見えますか？">
+<link rel="canonical" href="https://colorquiz.labfond.com/diff.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="色違い探し｜あなたの目は何ステージまで見える？">
+<meta property="og:description" content="15枚から1枚だけ違う色を探す。60秒・ミス5回まで。">
+<meta property="og:url" content="https://colorquiz.labfond.com/diff.html">
+<meta name="twitter:card" content="summary">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7LV1VCP5BG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7LV1VCP5BG');
+</script>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("colorquiz-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { /* ignore */ }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #201f1d; --ink-soft: #514f49; --paper: #faf9f6; --panel: #ffffff; --line: #e4e1d9;
+    --accent: #2b3a67; --accent-ink: #ffffff; --good: #2e7d32; --bad: #b3261e;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --ink: #f1efe9; --ink-soft: #b9b6ad; --paper: #17171a; --panel: #201f23; --line: #34333a;
+      --accent: #7c8fd6; --accent-ink: #14141c; --good: #7fd08a; --bad: #ff8a80;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f1efe9; --ink-soft: #b9b6ad; --paper: #17171a; --panel: #201f23; --line: #34333a;
+    --accent: #7c8fd6; --accent-ink: #14141c; --good: #7fd08a; --bad: #ff8a80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-top: min(env(safe-area-inset-top, 0px), 48px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 14px 18px 40px; min-height: 100svh; display: flex; flex-direction: column; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .back { color: var(--ink-soft); font-size: .85rem; text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .icon-toggle {
+    background: var(--panel); border: 1.5px solid var(--line); color: var(--ink-soft);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: .95rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+  }
+  h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); margin: 10px 0 4px; font-weight: 900; text-align: center; line-height: 1.25; }
+  .sub { text-align: center; color: var(--ink-soft); margin: 0 0 18px; font-size: .95rem; line-height: 1.6; }
+  .view { display: none; flex-direction: column; align-items: center; flex: 1; }
+  .view.active { display: flex; }
+  .card { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 1rem; margin: 0 0 8px; }
+  .card ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .btn {
+    width: 100%; border: 0; border-radius: 999px; padding: 15px 20px; font-size: 1.05rem; font-weight: 700;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn + .btn { margin-top: 10px; }
+  .best { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 0 0 12px; min-height: 1.4em; }
+  .spacer { flex: 1; }
+
+  /* play */
+  .hud { width: 100%; display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px; font-weight: 700; }
+  .hud .stage { font-size: 1.15rem; }
+  .hud .lives { font-size: 1.15rem; letter-spacing: .1em; }
+  .hud .time { font-size: 1.15rem; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { width: 100%; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 14px; }
+  .bar > i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
+  .bar.low > i { background: var(--bad); }
+  .grid { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .tile {
+    aspect-ratio: 1; border: 0; border-radius: 12px; padding: 0; cursor: pointer; position: relative;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .tile:active { transform: scale(.96); }
+  .tile.miss { cursor: default; }
+  .tile.miss::after { content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.9); font-size: 1.6rem; font-weight: 900; text-shadow: 0 0 3px rgba(0,0,0,.6); }
+  .tile.answer { outline: 4px solid #fff; box-shadow: 0 0 0 7px var(--accent); z-index: 1; }
+  .hint { color: var(--ink-soft); font-size: .85rem; margin-top: 14px; text-align: center; }
+
+  /* result */
+  .emoji { font-size: 2rem; letter-spacing: .08em; margin: 6px 0; text-align: center; }
+  .score { font-size: 3.2rem; font-weight: 900; margin: 10px 0 0; line-height: 1; text-align: center; }
+  .score small { font-size: 1rem; color: var(--ink-soft); font-weight: 700; }
+  .rank { font-size: 1.5rem; font-weight: 900; text-align: center; margin: 6px 0 4px; }
+  .why { color: var(--ink-soft); font-size: .9rem; text-align: center; margin: 0 0 16px; }
+  .toast { color: var(--good); font-size: .85rem; min-height: 1.3em; text-align: center; margin-top: 8px; }
+  .near { color: var(--ink-soft); font-size: .85rem; margin: 14px 0 0; text-align: center; }
+  .near a { color: var(--ink); }
+
+  .site-footer { width: 100%; margin-top: 26px; text-align: center; font-size: .78rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+  .site-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-sep { margin: 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← 色当てクイズ</a>
+    <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle dark/light mode">🌙</button>
+  </div>
+
+  <section class="view active" id="v-title">
+    <h1>色違い探し</h1>
+    <p class="sub">15枚の中から、<br>1枚だけ違う色を探せ。</p>
+    <p class="best" id="best"></p>
+    <div class="card">
+      <h2>ルール</h2>
+      <ul>
+        <li>制限時間は60秒。タイルを1枚タップして答えます</li>
+        <li>ミスは5回まで。5回間違えるか、時間切れで終了</li>
+        <li>正解するたびに次のステージへ。進むほど色の差が小さくなります</li>
+        <li>クリアしたステージ数で競います</li>
+      </ul>
+    </div>
+    <button class="btn" id="btn-start" type="button">スタート</button>
+    <div class="spacer"></div>
+  </section>
+
+  <section class="view" id="v-play">
+    <div class="hud">
+      <span class="stage" id="h-stage"></span>
+      <span class="lives" id="h-lives" aria-label="残りミス回数"></span>
+      <span class="time" id="h-time"></span>
+    </div>
+    <div class="bar" id="bar"><i id="bar-i"></i></div>
+    <div class="grid" id="grid"></div>
+    <div class="hint">1枚だけ違う色をタップ</div>
+  </section>
+
+  <section class="view" id="v-final">
+    <h1 id="f-title">結果</h1>
+    <div class="emoji" id="f-emoji"></div>
+    <div class="score" id="f-score"></div>
+    <div class="rank" id="f-rank"></div>
+    <p class="why" id="f-why"></p>
+    <button class="btn" id="btn-x" type="button">Xでシェアする</button>
+    <button class="btn ghost" id="btn-copy" type="button">結果をコピー</button>
+    <div class="toast" id="toast"></div>
+    <button class="btn ghost" id="btn-again" type="button">もう一度挑戦する</button>
+    <button class="btn ghost" id="btn-home" type="button">トップへ</button>
+    <p class="near">別のゲーム：<a href="memory.html">色の記憶テスト</a></p>
+  </section>
+
+  <div class="site-footer">
+    <a href="usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span>
+    <a href="contact.html">お問い合わせ</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SITE_URL = "https://colorquiz.labfond.com/diff.html";
+  var TILES = 15, LIVES = 5, TOTAL_MS = 60000;
+  var START_DELTA = 14, DECAY = 0.9, MIN_DELTA = 1.0; // 明度差（%）
+
+  var $ = function (id) { return document.getElementById(id); };
+  function load(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  function ev(n, p) { try { if (window.gtag) gtag("event", n, p || {}); } catch (e) { /* ignore */ } }
+  function show(id) { Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) { v.classList.toggle("active", v.id === id); }); window.scrollTo(0, 0); }
+
+  var stage = 0, lives = LIVES, endAt = 0, running = false, odd = 0, rafId = 0, locked = false;
+
+  function refreshBest() {
+    var b = load("cq-diff-best");
+    $("best").textContent = b && b.stage != null ? "ベスト：" + b.stage + "ステージクリア" : "";
+  }
+
+  function delta(n) { return Math.max(MIN_DELTA, START_DELTA * Math.pow(DECAY, n)); }
+
+  function buildStage() {
+    var h = Math.random() * 360, s = 35 + Math.random() * 50, l = 35 + Math.random() * 30;
+    var d = delta(stage), sign = Math.random() < 0.5 ? 1 : -1;
+    if (l + d > 92) sign = -1; if (l - d < 8) sign = 1;
+    var base = "hsl(" + h.toFixed(1) + "," + s.toFixed(1) + "%," + l.toFixed(2) + "%)";
+    var diff = "hsl(" + h.toFixed(1) + "," + s.toFixed(1) + "%," + (l + sign * d).toFixed(2) + "%)";
+    odd = Math.floor(Math.random() * TILES);
+    var g = $("grid"); g.innerHTML = "";
+    for (var i = 0; i < TILES; i++) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tile"; b.style.background = i === odd ? diff : base;
+      b.setAttribute("aria-label", "タイル " + (i + 1)); b.dataset.i = i;
+      g.appendChild(b);
+    }
+    $("h-stage").textContent = "ステージ " + (stage + 1);
+  }
+
+  function hearts() { var s = ""; for (var i = 0; i < LIVES; i++) s += i < lives ? "❤️" : "🖤"; $("h-lives").textContent = s; }
+
+  function tick(now) {
+    if (!running) return;
+    var left = Math.max(0, endAt - now);
+    $("bar-i").style.transform = "scaleX(" + (left / TOTAL_MS) + ")";
+    $("bar").classList.toggle("low", left < 10000);
+    $("h-time").textContent = (left / 1000).toFixed(1);
+    if (left <= 0) { finish("time"); return; }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    stage = 0; lives = LIVES; locked = false; running = true;
+    hearts(); buildStage(); show("v-play");
+    endAt = performance.now() + TOTAL_MS;
+    cancelAnimationFrame(rafId); rafId = requestAnimationFrame(tick);
+    ev("diff_start");
+  }
+
+  $("grid").addEventListener("click", function (e) {
+    var t = e.target.closest(".tile"); if (!t || !running || locked || t.classList.contains("miss")) return;
+    if (+t.dataset.i === odd) { stage++; buildStage(); return; }
+    t.classList.add("miss"); lives--; hearts();
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch (x) { /* ignore */ } }
+    if (lives <= 0) finish("lives");
+  });
+
+  function rankOf(n) {
+    return n >= 32 ? "色彩の神" : n >= 25 ? "色彩マスター" : n >= 19 ? "色感バツグン" : n >= 13 ? "いい線いってる" : n >= 7 ? "修行中" : "色の迷子";
+  }
+
+  function finish(reason) {
+    if (!running) return;
+    running = false; locked = true; cancelAnimationFrame(rafId);
+    var tiles = $("grid").children; if (tiles[odd]) tiles[odd].classList.add("answer");
+    ev("diff_finish", { stage: stage, reason: reason });
+    setTimeout(renderFinal.bind(null, reason), 1400);
+  }
+
+  function shareText() {
+    var hearts = "";
+    for (var i = 0; i < LIVES; i++) hearts += i < lives ? "❤️" : "🖤";
+    return "これは何色？「色違い探し」\n" + stage + "ステージクリア　" + rankOf(stage) + "\n" + hearts + "\n#これは何色 #色違い探し\n" + SITE_URL;
+  }
+
+  function renderFinal(reason) {
+    var b = load("cq-diff-best"), isBest = !b || stage > (b.stage || 0);
+    if (isBest) save("cq-diff-best", { stage: stage });
+    $("f-title").textContent = reason === "time" ? "タイムアップ！" : "ミス5回で終了";
+    var hs = ""; for (var i = 0; i < LIVES; i++) hs += i < lives ? "❤️" : "🖤";
+    $("f-emoji").textContent = hs;
+    $("f-score").innerHTML = stage + "<small> ステージクリア</small>";
+    $("f-rank").textContent = rankOf(stage);
+    $("f-why").textContent = isBest && stage > 0 ? "ベスト更新！" : (b ? "ベスト：" + Math.max(b.stage || 0, stage) + "ステージ" : "");
+    $("toast").textContent = "";
+    show("v-final");
+  }
+
+  $("btn-start").addEventListener("click", start);
+  $("btn-again").addEventListener("click", start);
+  $("btn-home").addEventListener("click", function () { refreshBest(); show("v-title"); });
+  $("btn-x").addEventListener("click", function () {
+    ev("diff_share", { via: "x" });
+    window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+  $("btn-copy").addEventListener("click", function () {
+    function ok() { $("toast").textContent = "コピーしました"; }
+    try { navigator.clipboard.writeText(shareText()).then(ok, function () { $("toast").textContent = "コピーできませんでした"; }); }
+    catch (e) { $("toast").textContent = "コピーできませんでした"; }
+    ev("diff_share", { via: "copy" });
+  });
+
+  function dark() { return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+  (function () {
+    var cur = document.documentElement.getAttribute("data-theme") || (dark() ? "dark" : "light");
+    $("theme-toggle").textContent = cur === "dark" ? "☀️" : "🌙";
+  })();
+  $("theme-toggle").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") || (dark() ? "dark" : "light");
+    var nx = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nx);
+    $("theme-toggle").textContent = nx === "dark" ? "☀️" : "🌙";
+    try { localStorage.setItem("colorquiz-theme", nx); } catch (e) { /* ignore */ }
+  });
+
+  refreshBest();
+})();
+</script>
+</body>
+</html>
