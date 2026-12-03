@@ -755,12 +755,14 @@
   }
   .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
 
-  .more-games { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .more-games { width: 100%; margin-top: 26px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .more-games[hidden] { display: none; }
   .more-games-title { font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin: 0; text-align: center; }
   .more-game { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; color: var(--ink); text-decoration: none; }
   .more-game:active { transform: scale(0.98); }
+  .more-game:hover { border-color: var(--accent); }
   .mg-name { display: block; font-weight: 700; font-size: 0.95rem; }
+  .mg-new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.68rem; font-weight: 700; vertical-align: 2px; }
   .mg-desc { display: block; font-size: 0.8rem; color: var(--ink-soft); }
 
   .btn-share {
@@ -853,6 +855,16 @@
     <h1 class="game-title" id="game-title">これは何色？</h1>
     <p class="game-sub" id="game-sub">正方形の色を当てるだけのシンプルなゲーム</p>
     <div class="level-list" id="level-list"></div>
+    <nav class="more-games" data-intro-lang="ja" aria-label="ほかの遊び">
+      <p class="more-games-title">ほかの遊び</p>
+      <a class="more-game" href="memory.html"><span class="mg-name">色の記憶テスト<span class="mg-new">NEW</span></span><span class="mg-desc">5秒見た色を記憶で再現する・毎日1回</span></a>
+      <a class="more-game" href="diff.html"><span class="mg-name">色違い探し<span class="mg-new">NEW</span></span><span class="mg-desc">15枚から1枚だけ違う色を探す・60秒</span></a>
+    </nav>
+    <nav class="more-games" data-intro-lang="en" aria-label="More games" hidden>
+      <p class="more-games-title">More games (Japanese)</p>
+      <a class="more-game" href="memory.html"><span class="mg-name">Color Memory Test</span><span class="mg-desc">See a color for 5 seconds, then recreate it</span></a>
+      <a class="more-game" href="diff.html"><span class="mg-name">Odd Color Out</span><span class="mg-desc">Find the one tile that's a different shade</span></a>
+    </nav>
     <section class="intro" data-intro-lang="ja">
       <h2>色の名前、どれだけ知っていますか？</h2>
       <p>「これは何色？」は、画面に表示された正方形の色を見て、正しい色の名前を選ぶクイズです。会員登録は不要で、スマートフォンでもパソコンでも、ブラウザだけですぐに遊べます。</p>
