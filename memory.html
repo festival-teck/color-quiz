@@ -72,6 +72,10 @@
   .card { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
   .card h2 { font-size: 1rem; margin: 0 0 8px; }
   .card ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .card p { margin: 0 0 8px; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.guide { margin-top: 18px; }
+  .card a { color: inherit; text-decoration: underline; }
   .btn {
     width: 100%; border: 0; border-radius: 999px; padding: 15px 20px; font-size: 1.05rem; font-weight: 700;
     background: var(--accent); color: var(--accent-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -152,6 +156,14 @@
     </div>
     <button class="btn" id="btn-daily" type="button">今日のお題に挑戦</button>
     <button class="btn ghost" id="btn-practice" type="button">練習する（ランダム）</button>
+    <div class="card guide">
+      <h2>採点のしくみ</h2>
+      <p>お題の色とあなたが作った色を、人の目の感じ方に近づけた色の表し方（CIELAB）に置き換えて、2色の差（色差 ΔE）を計算します。点数は色差が0なら100点で、差が大きくなるほど下がります。目安として、色差10で約80点、色差31で約50点です。</p>
+      <h2>このテストでわかること</h2>
+      <p>記憶の中の色は、実物よりも鮮やかに、「その色らしい」方向へずれやすいと言われています（記憶色）。結果画面で「お題」と「あなた」の色を並べて見ると、自分がどちらにずれやすいか（明るさ・鮮やかさ・色合い）がわかります。</p>
+      <h2>うまく測るコツ</h2>
+      <p>画面の明るさや、ナイトモード・ブルーライトカットの設定で色の見え方は変わります。毎日同じ端末・同じ設定で挑戦すると、記録をくらべやすくなります。</p>
+    </div>
     <div class="spacer"></div>
   </section>
 

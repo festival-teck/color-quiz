@@ -72,6 +72,10 @@
   .card { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
   .card h2 { font-size: 1rem; margin: 0 0 8px; }
   .card ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .card p { margin: 0 0 8px; color: var(--ink-soft); font-size: .9rem; line-height: 1.8; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.guide { margin-top: 18px; }
+  .card a { color: inherit; text-decoration: underline; }
   .btn {
     width: 100%; border: 0; border-radius: 999px; padding: 15px 20px; font-size: 1.05rem; font-weight: 700;
     background: var(--accent); color: var(--accent-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -137,6 +141,14 @@
       </ul>
     </div>
     <button class="btn" id="btn-start" type="button">スタート</button>
+    <div class="card guide">
+      <h2>どこまで見分けられる？</h2>
+      <p>違う色の1枚は、ほかの14枚と色合い・鮮やかさは同じで、明るさだけが少し違います。最初のステージの明るさの差は14%で、ステージが進むごとに1割ずつ小さくなり、26ステージ目でほぼ1%まで縮まります。そこから先は1%のままです。</p>
+      <h2>見分けやすい色・見分けにくい色</h2>
+      <p>出題される色は、色合いは全方向から、鮮やかさは35〜85%、明るさは35〜65%の範囲からランダムに選ばれます。同じ明るさの差でも、色合いや鮮やかさによって見分けやすさが変わるので、ステージによって難しさに波があります。画面の明るさや、ナイトモード・ブルーライトカットの設定でも結果は変わるので、同じ端末・同じ設定でくらべるのがおすすめです。</p>
+      <h2>コツ</h2>
+      <p>1枚ずつ見比べるより、画面全体をぼんやり眺めて「浮いて見える1枚」を探すほうが早く見つかることがあります。</p>
+    </div>
     <div class="spacer"></div>
   </section>
 
