@@ -14,13 +14,13 @@
 <script>(function(){try{var t=localStorage.getItem("colorquiz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#201f1d;--ink-soft:#514f49;--paper:#faf9f6;--panel:#fff;--line:#e4e1d9;--accent:#2b3a67;--accent-ink:#fff;box-sizing:border-box}
-  :root:not([data-theme="light"]){@media (prefers-color-scheme:dark){--ink:#f1efe9;--ink-soft:#b9b6ad;--paper:#17171a;--panel:#201f23;--line:#34333a;--accent:#7c8fd6;--accent-ink:#14141c}}
-  :root[data-theme="dark"]{--ink:#f1efe9;--ink-soft:#b9b6ad;--paper:#17171a;--panel:#201f23;--line:#34333a;--accent:#7c8fd6;--accent-ink:#14141c}
+  :root{--ink:#1c1c1c;--ink-soft:#555555;--paper:#f4f4f4;--panel:#fff;--line:#dcdcdc;--accent:#222222;--accent-ink:#fff;box-sizing:border-box}
+  :root:not([data-theme="light"]){@media (prefers-color-scheme:dark){--ink:#ececec;--ink-soft:#b3b3b3;--paper:#161616;--panel:#1f1f1f;--line:#333333;--accent:#e6e6e6;--accent-ink:#161616}}
+  :root[data-theme="dark"]{--ink:#ececec;--ink-soft:#b3b3b3;--paper:#161616;--panel:#1f1f1f;--line:#333333;--accent:#e6e6e6;--accent-ink:#161616}
   *{box-sizing:border-box}html,body{margin:0;padding:0}
-  body{background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.8;padding:32px 20px 64px}
+  body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.8;padding:32px 20px 64px}
   .wrap{max-width:640px;margin:0 auto}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
   .crumbs{font-size:.82rem;color:var(--ink-soft)}.crumbs a{color:var(--ink-soft)}
@@ -36,7 +36,7 @@
   .hex-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hex{font-size:1.5rem;font-weight:900;letter-spacing:.04em}
   .copy-btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
-  dl.spec{margin:18px 0 0;display:grid;grid-template-columns:7em 1fr;row-gap:8px;font-size:.95rem}dl.spec dt{color:var(--ink-soft)}dl.spec dd{margin:0}
+  dl.spec{margin:18px 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:20px;row-gap:8px;font-size:.95rem}dl.spec dt{color:var(--ink-soft)}dl.spec dd{margin:0}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
   .chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
   .chip i{width:22px;height:22px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.1)}
@@ -49,6 +49,8 @@
   .grid .sw{height:72px}.grid .nm{padding:8px 12px 10px;font-weight:700;font-size:.95rem;line-height:1.4}.grid .nm small{display:block;font-weight:400;color:var(--ink-soft);font-size:.78rem}
   .site-footer{margin-top:28px;text-align:center;font-size:.78rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
   .site-footer a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}.footer-sep{margin:0 6px}
+  /* Webフォントは見出し（h1）だけ。本文はシステムフォント */
+  h1 { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 </head>

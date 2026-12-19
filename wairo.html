@@ -34,41 +34,41 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #201f1d;
-    --ink-soft: #514f49;
-    --paper: #faf9f6;
+    --ink: #1c1c1c;
+    --ink-soft: #555555;
+    --paper: #f4f4f4;
     --panel: #ffffff;
-    --line: #e4e1d9;
-    --accent: #2b3a67;
+    --line: #dcdcdc;
+    --accent: #222222;
     box-sizing: border-box;
   }
   :root:not([data-theme="light"]) {
     @media (prefers-color-scheme: dark) {
-      --ink: #f1efe9;
-      --ink-soft: #b9b6ad;
-      --paper: #17171a;
-      --panel: #201f23;
-      --line: #34333a;
-      --accent: #7c8fd6;
+      --ink: #ececec;
+      --ink-soft: #b3b3b3;
+      --paper: #161616;
+      --panel: #1f1f1f;
+      --line: #333333;
+      --accent: #e6e6e6;
     }
   }
   :root[data-theme="dark"] {
-    --ink: #f1efe9;
-    --ink-soft: #b9b6ad;
-    --paper: #17171a;
-    --panel: #201f23;
-    --line: #34333a;
-    --accent: #7c8fd6;
+    --ink: #ececec;
+    --ink-soft: #b3b3b3;
+    --paper: #161616;
+    --panel: #1f1f1f;
+    --line: #333333;
+    --accent: #e6e6e6;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+    font-family: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
     -webkit-font-smoothing: antialiased;
     line-height: 1.8;
     padding: 32px 20px 64px;
@@ -183,8 +183,10 @@
   .card-list a { font-weight: 700; font-size: 1rem; text-decoration: none; }
   .card-list a:hover { text-decoration: underline; }
   .card-list p { margin: 4px 0 0; font-size: 0.86rem; color: var(--ink-soft); }
-  .cta { display: inline-block; margin: 4px 0 18px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+  .cta { display: inline-block; margin: 4px 0 18px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--paper) !important; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
   .related { font-size: 0.88rem; }
+  /* Webフォントは見出し（h1）だけ。本文はシステムフォント */
+  h1 { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 </head>
