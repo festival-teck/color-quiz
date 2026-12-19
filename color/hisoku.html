@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -76,7 +76,7 @@
       <dt>HEX</dt><dd>#A8D8D8</dd>
       <dt>RGB</dt><dd>168, 216, 216</dd>
       <dt>HSL</dt><dd>180°, 38%, 75%</dd>
-      <dt>ローマ字</dt><dd>Hisoku</dd><dt>英語の近い色名</dt><dd>Secret Color Celadon</dd>
+      <dt>ローマ字</dt><dd>Hisoku</dd><dt>英語の近い色名</dt><dd>Pale celadon</dd>
     </dl>
   </section>
   <section class="panel">
@@ -87,14 +87,20 @@
   <section class="panel">
     <h2>秘色の歴史と使われ方</h2>
     <p>晩唐〜五代（9〜10世紀）に越州窯で「秘色」と呼ばれる青磁が作られ、その名は日本や中近東にも伝わりました。</p>
+    <p>平安京の跡からは越州窯の青磁が出土しており、上質なものは『源氏物語』に登場する「秘色」を思わせるとされます。実際の越州窯青磁の釉は、オリーブがかった緑や暗い緑・よもぎ色をしています。</p>
+  </section>
+  <section class="panel">
+    <h2>似た色との違い</h2>
+    <p>色名としての秘色は「ごく薄い青」や「灰みの青緑」で示されることが多く、当サイトの代表値も淡い青緑です。由来となった越州窯の青磁そのものは、それより緑や黄みの強い色をしている点に注意が必要です。</p>
   </section>
   <section class="panel">
     <h2>秘色に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#A8D8D8"></span><span class="fuda-nm">秘色<small>ひそく</small></span><span class="fuda-hex">#A8D8D8</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#B0E0E6"></span><span class="fuda-nm">パウダーブルー</span><span class="fuda-hex">#B0E0E6</span></li><li class="fuda"><span class="fuda-sw" style="background:#81D4FA"></span><span class="fuda-nm">水色<small>みずいろ</small></span><span class="fuda-hex">#81D4FA</span></li><li class="fuda"><span class="fuda-sw" style="background:#B0B0B0"></span><span class="fuda-nm">銀色<small>ぎんいろ</small></span><span class="fuda-hex">#B0B0B0</span></li><li class="fuda"><span class="fuda-sw" style="background:#B39DDB"></span><span class="fuda-nm">ラベンダー</span><span class="fuda-hex">#B39DDB</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#A8D8D8"></span><span class="fuda-nm">秘色<small>ひそく</small></span><span class="fuda-hex">#A8D8D8</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#B0E0E6"></span><span class="fuda-nm">パウダーブルー</span><span class="fuda-hex">#B0E0E6</span><span class="fuda-tag">ΔE 4.4</span></li><li class="fuda"><span class="fuda-sw" style="background:#B0B0B0"></span><span class="fuda-nm">銀色<small>ぎんいろ</small></span><span class="fuda-hex">#B0B0B0</span><span class="fuda-tag">ΔE 19.8</span></li><li class="fuda"><span class="fuda-sw" style="background:#F5F5F0"></span><span class="fuda-nm">白<small>しろ</small></span><span class="fuda-hex">#F5F5F0</span><span class="fuda-tag">ΔE 21.1</span></li><li class="fuda"><span class="fuda-sw" style="background:#81D4FA"></span><span class="fuda-nm">水色<small>みずいろ</small></span><span class="fuda-hex">#81D4FA</span><span class="fuda-tag">ΔE 21.4</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。秘色にいちばん近いパウダーブルーとの色差は 4.4 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
-  <div class="src">参考:<ul><li><a href="https://precious.jp/articles/-/51184" target="_blank" rel="noopener">Precious.jp</a></li><li><a href="https://store.tagstationery.jp/products/ko-0107" target="_blank" rel="noopener">タグステーショナリー</a></li><li><a href="https://kotobank.jp/word/越州窯-36798" target="_blank" rel="noopener">コトバンク「越州窯」</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
+  <div class="src">参考:<ul><li><a href="https://precious.jp/articles/-/51184" target="_blank" rel="noopener">Precious.jp</a></li><li><a href="https://store.tagstationery.jp/products/ko-0107" target="_blank" rel="noopener">タグステーショナリー</a></li><li><a href="https://kotobank.jp/word/越州窯-36798" target="_blank" rel="noopener">コトバンク「越州窯」</a></li><li><a href="https://sitereports.nabunken.go.jp/files/attach/48/48152/106563_1_%E3%83%AA%E3%83%BC%E3%83%95%E3%83%AC%E3%83%83%E3%83%88%E4%BA%AC%E9%83%BD.pdf" target="_blank" rel="noopener">奈良文化財研究所 全国遺跡報告総覧「リーフレット京都」（平安京出土の越州窯青磁）</a></li><li><a href="https://jpsearch.go.jp/en/gallery/ndl-wgdWaORpraZ" target="_blank" rel="noopener">ジャパンサーチ「中国陶磁」ギャラリー（越州窯の青磁）</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
 <div class="site-footer"><a href="../usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span><a href="../guide.html">色の解説記事</a><span class="footer-sep" aria-hidden="true">・</span><a href="../faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span><a href="../about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span><a href="https://labfond.com/">labfondのほかのサイト</a><span class="footer-sep" aria-hidden="true">・</span><a href="../privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span><a href="../contact.html">お問い合わせ</a></div>
 </div>
 <script>

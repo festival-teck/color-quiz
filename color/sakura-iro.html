@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -94,8 +94,9 @@
   </section>
   <section class="panel">
     <h2>桜色に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#FEEEED"></span><span class="fuda-nm">桜色<small>さくらいろ</small></span><span class="fuda-hex">#FEEEED</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#F5F5F0"></span><span class="fuda-nm">白<small>しろ</small></span><span class="fuda-hex">#F5F5F0</span></li><li class="fuda"><span class="fuda-sw" style="background:#F2EAD3"></span><span class="fuda-nm">アイボリー</span><span class="fuda-hex">#F2EAD3</span></li><li class="fuda"><span class="fuda-sw" style="background:#FFF3D0"></span><span class="fuda-nm">クリーム色</span><span class="fuda-hex">#FFF3D0</span></li><li class="fuda"><span class="fuda-sw" style="background:#E8DCC8"></span><span class="fuda-nm">ベージュ</span><span class="fuda-hex">#E8DCC8</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#FEEEED"></span><span class="fuda-nm">桜色<small>さくらいろ</small></span><span class="fuda-hex">#FEEEED</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#F5F5F0"></span><span class="fuda-nm">白<small>しろ</small></span><span class="fuda-hex">#F5F5F0</span><span class="fuda-tag">ΔE 6.2</span></li><li class="fuda"><span class="fuda-sw" style="background:#F2EAD3"></span><span class="fuda-nm">アイボリー</span><span class="fuda-hex">#F2EAD3</span><span class="fuda-tag">ΔE 11.9</span></li><li class="fuda"><span class="fuda-sw" style="background:#E8DCC8"></span><span class="fuda-nm">ベージュ</span><span class="fuda-hex">#E8DCC8</span><span class="fuda-tag">ΔE 12.2</span></li><li class="fuda"><span class="fuda-sw" style="background:#FFF3D0"></span><span class="fuda-nm">クリーム色</span><span class="fuda-hex">#FFF3D0</span><span class="fuda-tag">ΔE 17.3</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。桜色にいちばん近い白との色差は 6.2 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
   <div class="src">参考:<ul><li><a href="https://www.tkgje.jp/entries/15500/15614_sakurairo.html" target="_blank" rel="noopener">日本の伝統色 桜色</a></li><li><a href="https://fun-japan.jp/en/articles/13895" target="_blank" rel="noopener">FUN! JAPAN</a></li><li><a href="https://www.tkgje.jp/entries/24000/24019_usubeniiro.html" target="_blank" rel="noopener">日本の伝統色 薄紅色</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>

@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -89,8 +89,9 @@
   </section>
   <section class="panel">
     <h2>若草色に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#A8CB3B"></span><span class="fuda-nm">若草色<small>わかくさいろ</small></span><span class="fuda-hex">#A8CB3B</span><span class="fuda-tag">この色</span></li><li class="fuda"><a href="moegi-iro.html"><span class="fuda-sw" style="background:#AACF53"></span><span class="fuda-nm">萌黄色</span><span class="fuda-hex">#AACF53</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#C0CA33"></span><span class="fuda-nm">黄緑<small>きみどり</small></span><span class="fuda-hex">#C0CA33</span></li><li class="fuda"><a href="hiwa-iro.html"><span class="fuda-sw" style="background:#D7CF3A"></span><span class="fuda-nm">鶸色</span><span class="fuda-hex">#D7CF3A</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#C9A227"></span><span class="fuda-nm">からし色</span><span class="fuda-hex">#C9A227</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#A8CB3B"></span><span class="fuda-nm">若草色<small>わかくさいろ</small></span><span class="fuda-hex">#A8CB3B</span><span class="fuda-tag">この色</span></li><li class="fuda"><a href="moegi-iro.html"><span class="fuda-sw" style="background:#AACF53"></span><span class="fuda-nm">萌黄色<small>もえぎいろ</small></span><span class="fuda-hex">#AACF53</span><span class="fuda-tag">ΔE 8.2</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#C0CA33"></span><span class="fuda-nm">黄緑<small>きみどり</small></span><span class="fuda-hex">#C0CA33</span><span class="fuda-tag">ΔE 11.0</span></li><li class="fuda"><a href="hiwa-iro.html"><span class="fuda-sw" style="background:#D7CF3A"></span><span class="fuda-nm">鶸色<small>ひわいろ</small></span><span class="fuda-hex">#D7CF3A</span><span class="fuda-tag">ΔE 19.0</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#A4DE02"></span><span class="fuda-nm">ライムグリーン</span><span class="fuda-hex">#A4DE02</span><span class="fuda-tag">ΔE 20.5</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。若草色にいちばん近い萌黄色との色差は 8.2 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
   <div class="src">参考:<ul><li><a href="https://oggi.jp/7438380" target="_blank" rel="noopener">OGGI 日本の伝統色</a></li><li><a href="https://kotobank.jp/word/若草-153864" target="_blank" rel="noopener">コトバンク「若草」</a></li><li><a href="https://www.nihongomaster.com/japanese/dictionary/word/72921/wakakusairo-若草色-わかくさいろ" target="_blank" rel="noopener">日本語マスター 若草色</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>

@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -85,9 +85,14 @@
     <p>染料は茜の根で、わずかに黄みがかった赤になると説明されています。</p>
   </section>
   <section class="panel">
+    <h2>緋色の成り立ち（名前と原料）</h2>
+    <p>緋は、古くは茜（あかね）の根で染めた色です。奈良時代の衣服の規定では、茜で染めた赤のうち濃いものを「緋」、薄いものを「蘇比（そひ）」と呼んで区別していました。</p>
+  </section>
+  <section class="panel">
     <h2>緋色の歴史と使われ方</h2>
     <p>身分の高さと結びついた色とされ、巫女の緋袴が代表的な例です。</p>
     <p>コナン・ドイルの『緋色の研究』の邦題にも使われています。</p>
+    <p>平安時代の法令集『延喜式』には「深緋（こきひ）」「浅緋（あさひ）」という色名が載っています。江戸時代には徳川吉宗が『延喜式』の染め方を再現させ、色見本帳『式内染鑑』が作られました。</p>
   </section>
   <section class="panel">
     <h2>似た色との違い</h2>
@@ -95,11 +100,12 @@
   </section>
   <section class="panel">
     <h2>緋色に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#D9333F"></span><span class="fuda-nm">緋色<small>ひいろ</small></span><span class="fuda-hex">#D9333F</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#E53935"></span><span class="fuda-nm">赤<small>あか</small></span><span class="fuda-hex">#E53935</span></li><li class="fuda"><a href="beni.html"><span class="fuda-sw" style="background:#D0104C"></span><span class="fuda-nm">紅</span><span class="fuda-hex">#D0104C</span></a></li><li class="fuda"><a href="akane-iro.html"><span class="fuda-sw" style="background:#B7282E"></span><span class="fuda-nm">茜色</span><span class="fuda-hex">#B7282E</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#E30B5C"></span><span class="fuda-nm">ラズベリー</span><span class="fuda-hex">#E30B5C</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#D9333F"></span><span class="fuda-nm">緋色<small>ひいろ</small></span><span class="fuda-hex">#D9333F</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#E53935"></span><span class="fuda-nm">赤<small>あか</small></span><span class="fuda-hex">#E53935</span><span class="fuda-tag">ΔE 9.9</span></li><li class="fuda"><a href="akane-iro.html"><span class="fuda-sw" style="background:#B7282E"></span><span class="fuda-nm">茜色<small>あかねいろ</small></span><span class="fuda-hex">#B7282E</span><span class="fuda-tag">ΔE 10.9</span></a></li><li class="fuda"><a href="beni.html"><span class="fuda-sw" style="background:#D0104C"></span><span class="fuda-nm">紅<small>べに</small></span><span class="fuda-hex">#D0104C</span><span class="fuda-tag">ΔE 15.3</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#E30B5C"></span><span class="fuda-nm">ラズベリー</span><span class="fuda-hex">#E30B5C</span><span class="fuda-tag">ΔE 20.9</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。緋色にいちばん近い赤との色差は 9.9 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
-  <div class="src">参考:<ul><li><a href="https://allabout.co.jp/gm/gc/469022/" target="_blank" rel="noopener">All About 日本の伝統色</a></li><li><a href="https://www.tkgje.jp/entries/22000/22034_hiiro.html" target="_blank" rel="noopener">日本の伝統色 緋色</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
+  <div class="src">参考:<ul><li><a href="https://allabout.co.jp/gm/gc/469022/" target="_blank" rel="noopener">All About 日本の伝統色</a></li><li><a href="https://www.tkgje.jp/entries/22000/22034_hiiro.html" target="_blank" rel="noopener">日本の伝統色 緋色</a></li><li><a href="https://projects.mcah.columbia.edu/jaanus/node/5226" target="_blank" rel="noopener">JAANUS「akane-iro 茜色」</a></li><li><a href="https://cameo.mfa.org/wiki/Akane_(Madder)_-_center_(229_C)_-missing" target="_blank" rel="noopener">MFA CAMEO「Akane (Madder)」（上村六郎の染色見本の記録）</a></li><li><a href="https://ndlsearch.ndl.go.jp/en/books/R100000094-I214712" target="_blank" rel="noopener">国立国会図書館サーチ「延喜式内染鑑」</a></li><li><a href="https://www.archives.go.jp/exhibition/digital/shogunnoarchives/contents/36.html" target="_blank" rel="noopener">国立公文書館「式内染鑑」</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
 <div class="site-footer"><a href="../usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span><a href="../guide.html">色の解説記事</a><span class="footer-sep" aria-hidden="true">・</span><a href="../faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span><a href="../about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span><a href="https://labfond.com/">labfondのほかのサイト</a><span class="footer-sep" aria-hidden="true">・</span><a href="../privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span><a href="../contact.html">お問い合わせ</a></div>
 </div>
 <script>

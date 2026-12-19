@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -85,6 +85,11 @@
     <p>江戸郊外から多摩一帯で採れた紫草（ムラサキ）の根を、神田などの職人が染めたとされます。</p>
   </section>
   <section class="panel">
+    <h2>江戸紫の成り立ち（名前と原料）</h2>
+    <p>紫の染料は、ムラサキという植物の根（紫根）です。根が染料に使えるまで3〜4年育てる必要があり、1株から取れる染料も少ないため、昔から貴重なものでした。平安時代には、いまの東京周辺にあたる武蔵野が紫草の重要な産地だったと見られています。</p>
+    <p>紫根の色素シコニンは水に溶けにくく、濃い紫を染めるのは難しいとされます。染色用の良質な紫根は、現在では手に入れることが非常に難しくなっています。</p>
+  </section>
+  <section class="panel">
     <h2>江戸紫の歴史と使われ方</h2>
     <p>江戸時代に流行し、歌舞伎十八番「助六」の鉢巻の色としても知られます。</p>
   </section>
@@ -94,11 +99,12 @@
   </section>
   <section class="panel">
     <h2>江戸紫に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#6A3D9A"></span><span class="fuda-nm">江戸紫<small>えどむらさき</small></span><span class="fuda-hex">#6A3D9A</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#7B4397"></span><span class="fuda-nm">スミレ色<small>すみれいろ</small></span><span class="fuda-hex">#7B4397</span></li><li class="fuda"><span class="fuda-sw" style="background:#5654A2"></span><span class="fuda-nm">桔梗色<small>ききょういろ</small></span><span class="fuda-hex">#5654A2</span></li><li class="fuda"><span class="fuda-sw" style="background:#8E4585"></span><span class="fuda-nm">プラム色<small>ぷらむいろ</small></span><span class="fuda-hex">#8E4585</span></li><li class="fuda"><span class="fuda-sw" style="background:#8E24AA"></span><span class="fuda-nm">紫<small>むらさき</small></span><span class="fuda-hex">#8E24AA</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#6A3D9A"></span><span class="fuda-nm">江戸紫<small>えどむらさき</small></span><span class="fuda-hex">#6A3D9A</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#7B4397"></span><span class="fuda-nm">スミレ色<small>すみれいろ</small></span><span class="fuda-hex">#7B4397</span><span class="fuda-tag">ΔE 7.7</span></li><li class="fuda"><span class="fuda-sw" style="background:#5654A2"></span><span class="fuda-nm">桔梗色<small>ききょういろ</small></span><span class="fuda-hex">#5654A2</span><span class="fuda-tag">ΔE 17.2</span></li><li class="fuda"><span class="fuda-sw" style="background:#1A237E"></span><span class="fuda-nm">紺色<small>こんいろ</small></span><span class="fuda-hex">#1A237E</span><span class="fuda-tag">ΔE 19.6</span></li><li class="fuda"><span class="fuda-sw" style="background:#8E4585"></span><span class="fuda-nm">プラム色<small>ぷらむいろ</small></span><span class="fuda-hex">#8E4585</span><span class="fuda-tag">ΔE 22.1</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。江戸紫にいちばん近いスミレ色との色差は 7.7 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
-  <div class="src">参考:<ul><li><a href="https://color-science.jp/sig/kyozai/No.351.pdf" target="_blank" rel="noopener">色彩科学教材 No.351</a></li><li><a href="https://global.canon/ja/technology/kids/color/c_02.html" target="_blank" rel="noopener">キヤノン キッズ 色</a></li><li><a href="https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/dentou_suishinsiryo046" target="_blank" rel="noopener">東京都教育委員会 伝統推進資料</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
+  <div class="src">参考:<ul><li><a href="https://color-science.jp/sig/kyozai/No.351.pdf" target="_blank" rel="noopener">色彩科学教材 No.351</a></li><li><a href="https://global.canon/ja/technology/kids/color/c_02.html" target="_blank" rel="noopener">キヤノン キッズ 色</a></li><li><a href="https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/dentou_suishinsiryo046" target="_blank" rel="noopener">東京都教育委員会 伝統推進資料</a></li><li><a href="https://projects.mcah.columbia.edu/jaanus/node/2312" target="_blank" rel="noopener">JAANUS「murasaki 紫」</a></li><li><a href="https://www.kasei-gakuin.ac.jp/wp-content/uploads/2022/04/56-4.pdf" target="_blank" rel="noopener">東京家政学院大学紀要 第56号「紫根の有機溶剤抽出による染色」</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
 <div class="site-footer"><a href="../usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span><a href="../guide.html">色の解説記事</a><span class="footer-sep" aria-hidden="true">・</span><a href="../faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span><a href="../about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span><a href="https://labfond.com/">labfondのほかのサイト</a><span class="footer-sep" aria-hidden="true">・</span><a href="../privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span><a href="../contact.html">お問い合わせ</a></div>
 </div>
 <script>

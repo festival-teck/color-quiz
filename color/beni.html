@@ -46,7 +46,7 @@
   .fuda-sw{display:block;height:84px;border-bottom:1px solid var(--line)}
   .fuda-nm{display:block;padding:6px 8px 0;font-weight:700;font-size:.88rem;line-height:1.4}.fuda-nm small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
   .fuda-hex{display:block;padding:0 8px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:var(--ink-soft)}
-  .fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
+  .de-note{margin:14px 0 0;font-size:.85rem;color:var(--ink-soft)}.fuda.is-self{outline:2px solid var(--ink);outline-offset:-1px}.fuda-tag{display:block;padding:0 8px 8px;font-size:.72rem;color:var(--ink-soft)}
   .cta{text-align:center}.cta p{margin-bottom:12px}
   .cta a.btn{display:inline-block;padding:14px 32px;background:var(--accent);color:var(--accent-ink);border-radius:999px;text-decoration:none;font-weight:700}
   .src{font-size:.8rem;color:var(--ink-soft)}.src ul{margin:4px 0 8px;padding-left:20px}
@@ -86,17 +86,23 @@
     <p>「くれない」という読みは、「呉藍（くれのあい）」が変化した言葉とされます。「呉」は中国から伝わったこと、「藍」は染料一般を指し、「中国から来た染料」という意味です。</p>
   </section>
   <section class="panel">
+    <h2>紅の成り立ち（名前と原料）</h2>
+    <p>紅花の花びらには黄色と赤の2つの色素があります。黄色の色素は水に溶けやすいので、まず水にさらして黄色をできるだけ流し出し、残った赤い色素で染めます。</p>
+    <p>赤い色素は一度では淡くしか付かず、濃い紅は何度も染め重ねて出します。また、紅花の赤は日光に当たると色があせやすい性質があります。</p>
+  </section>
+  <section class="panel">
     <h2>紅の歴史と使われ方</h2>
     <p>紅は染料だけでなく、口紅や頬紅などの化粧品にも使われました。江戸時代には、寒中に作られた紅は色がよいとされて「寒紅」と呼ばれ、なかでも寒中の丑の日に買う「丑紅」が好まれました。</p>
     <p>原料の紅花は、江戸時代には出羽国の最上地方（現在の山形県）が一大産地で、「最上紅花」として京都などへ運ばれました。紅花は今も山形県の県花です。</p>
   </section>
   <section class="panel">
     <h2>紅に近い色</h2>
-    <p>当サイトの色データの中から、カラーコードが近い色を色札で並べました。左上がこのページの色です。</p>
-    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#D0104C"></span><span class="fuda-nm">紅<small>べに</small></span><span class="fuda-hex">#D0104C</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#E30B5C"></span><span class="fuda-nm">ラズベリー</span><span class="fuda-hex">#E30B5C</span></li><li class="fuda"><a href="hi-iro.html"><span class="fuda-sw" style="background:#D9333F"></span><span class="fuda-nm">緋色</span><span class="fuda-hex">#D9333F</span></a></li><li class="fuda"><a href="akane-iro.html"><span class="fuda-sw" style="background:#B7282E"></span><span class="fuda-nm">茜色</span><span class="fuda-hex">#B7282E</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#E53935"></span><span class="fuda-nm">赤<small>あか</small></span><span class="fuda-hex">#E53935</span></li></ul>
+    <p>当サイトの色データの中から、色差（ΔE*ab）が小さい順に4色を色札で並べました。左上がこのページの色です。</p>
+    <ul class="fudas"><li class="fuda is-self"><span class="fuda-sw" style="background:#D0104C"></span><span class="fuda-nm">紅<small>べに</small></span><span class="fuda-hex">#D0104C</span><span class="fuda-tag">この色</span></li><li class="fuda"><span class="fuda-sw" style="background:#E30B5C"></span><span class="fuda-nm">ラズベリー</span><span class="fuda-hex">#E30B5C</span><span class="fuda-tag">ΔE 8.1</span></li><li class="fuda"><a href="hi-iro.html"><span class="fuda-sw" style="background:#D9333F"></span><span class="fuda-nm">緋色<small>ひいろ</small></span><span class="fuda-hex">#D9333F</span><span class="fuda-tag">ΔE 15.3</span></a></li><li class="fuda"><a href="akane-iro.html"><span class="fuda-sw" style="background:#B7282E"></span><span class="fuda-nm">茜色<small>あかねいろ</small></span><span class="fuda-hex">#B7282E</span><span class="fuda-tag">ΔE 18.6</span></a></li><li class="fuda"><span class="fuda-sw" style="background:#E53935"></span><span class="fuda-nm">赤<small>あか</small></span><span class="fuda-hex">#E53935</span><span class="fuda-tag">ΔE 24.4</span></li></ul>
+    <p class="de-note">色差は、カラーコードを人の見え方に近い CIELAB 色空間に換算して計算した値で、0に近いほど似た色です。紅にいちばん近いラズベリーとの色差は 8.1 です。計算は<a href="../memory.html">色の記憶テスト</a>の採点と同じ式で、当サイトの代表値（2026年12月時点）を使っています。</p>
   </section>
   <section class="panel cta"><h2>この色、クイズで当てられる？</h2><p>和色を含む色当てクイズを、無料で遊べます。</p><a class="btn" href="https://colorquiz.labfond.com/">「これは何色？」に挑戦する</a></section>
-  <div class="src">参考:<ul><li><a href="https://www.weblio.jp/content/紅" target="_blank" rel="noopener">Weblio辞書「紅」</a></li><li><a href="https://kotobank.jp/word/紅" target="_blank" rel="noopener">コトバンク「紅」</a></li><li><a href="https://allabout.co.jp/gm/gc/469022/" target="_blank" rel="noopener">All About 日本の伝統色</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
+  <div class="src">参考:<ul><li><a href="https://www.weblio.jp/content/紅" target="_blank" rel="noopener">Weblio辞書「紅」</a></li><li><a href="https://kotobank.jp/word/紅" target="_blank" rel="noopener">コトバンク「紅」</a></li><li><a href="https://allabout.co.jp/gm/gc/469022/" target="_blank" rel="noopener">All About 日本の伝統色</a></li><li><a href="https://projects.mcah.columbia.edu/jaanus/record/beni" target="_blank" rel="noopener">JAANUS「beni 紅」</a></li><li><a href="https://www.lib.yamagata-u.ac.jp/database/benibana/bunken/book/bmuseum/bmuseum13.html" target="_blank" rel="noopener">山形大学附属図書館「紅花資料館：紅花染めの技法」</a></li></ul><p>カラーコードは当サイトで採用している代表値で、資料によって異なる場合があります。</p></div>
 <div class="site-footer"><a href="../usage.html">使い方</a><span class="footer-sep" aria-hidden="true">・</span><a href="../guide.html">色の解説記事</a><span class="footer-sep" aria-hidden="true">・</span><a href="../faq.html">よくある質問</a><span class="footer-sep" aria-hidden="true">・</span><a href="../about.html">運営者情報</a><span class="footer-sep" aria-hidden="true">・</span><a href="https://labfond.com/">labfondのほかのサイト</a><span class="footer-sep" aria-hidden="true">・</span><a href="../privacy.html">プライバシーポリシー</a><span class="footer-sep" aria-hidden="true">・</span><a href="../contact.html">お問い合わせ</a></div>
 </div>
 <script>
